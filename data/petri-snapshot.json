@@ -1,0 +1,389 @@
+{
+ "source": "Petri real snapshot (petri/export/1, mode=replay, trust=local-unverified), trimmed fields",
+ "tree": "petri-main",
+ "mode": "replay",
+ "trust": "local-unverified",
+ "policy": {
+  "maxRunSpreadBp": 3000,
+  "maxRunnerDisagreementBp": 1000,
+  "minDeltaBp": 1000,
+  "minRuns": 5,
+  "minVerifications": 2,
+  "trustedRunners": []
+ },
+ "bench": {
+  "name": "petri-bench-v1",
+  "total": 20
+ },
+ "stats": {
+  "total": 18,
+  "accepted": 4,
+  "rejected": 2,
+  "pending": 12,
+  "contested": 0,
+  "withdrawn": 0,
+  "superseded": 0
+ },
+ "nodes": [
+  {
+   "id": "0a54718ad85ba6b6dc69eee47cd110fc5dd99f76f920aebe7afdbc682e86dc73",
+   "short": "0a54718a",
+   "label": "n001",
+   "seq": 1,
+   "parent": "root",
+   "hypothesis": "Single-shot prompt. No retry. No test run. This is the honest baseline.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "loop",
+   "falsifiedIf": "A verified median at or below 0bp over the empty harness.",
+   "files": [
+    "harness/index.ts"
+   ]
+  },
+  {
+   "id": "ecc7cdb0e5d18a743e12e4dd3c00ab99541f25f254512e77005d616ff3293784",
+   "short": "ecc7cdb0",
+   "label": "n002",
+   "seq": 2,
+   "parent": "0a54718ad85ba6b6dc69eee47cd110fc5dd99f76f920aebe7afdbc682e86dc73",
+   "hypothesis": "Giving the model the full symbol signatures and one worked example of the reply shape raises the pass rate, because most failures are wrong shape, not wrong logic.",
+   "status": "accepted",
+   "statusCode": "WIN",
+   "statusReason": "2 verifications from distinct keys, every one at or above +1000bp. Worst delta +7000bp. This is a real improvement. The ledger is a local log, so one person can hold every key. Distinct keys are not proof of distinct people. Run `petri topic create` to publish.",
+   "verifiedDeltaBp": 7000,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The candidate median score is not at least 1000 basis points above the parent median.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "872aaa3dce30e5b42bd93b1bd17a7bba5a8914966c5319749a0f459c7faa55e7",
+   "short": "872aaa3d",
+   "label": "n005",
+   "seq": 5,
+   "parent": "ecc7cdb0e5d18a743e12e4dd3c00ab99541f25f254512e77005d616ff3293784",
+   "hypothesis": "The worked example and the full signatures are redundant, because the model already infers the reply shape from the symbol names alone. Removing them keeps the score and saves input tokens.",
+   "status": "rejected",
+   "statusCode": "REGRESSION",
+   "statusReason": "2 verifications from distinct keys, every one at or below -1000bp. Best delta -7000bp. This is a measured regression. The change makes the harness worse. The ledger is a local log, so one person can hold every key. Distinct keys are not proof of distinct people. Run `petri topic create` to publish.",
+   "verifiedDeltaBp": -7000,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The candidate median score falls below the parent median by 1000 basis points or more.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "7619f13459d61f4f061efd41781b648ffbe10acb9554f5350e6e07c6eb9e72f5",
+   "short": "7619f134",
+   "label": "n009",
+   "seq": 9,
+   "parent": "0a54718ad85ba6b6dc69eee47cd110fc5dd99f76f920aebe7afdbc682e86dc73",
+   "hypothesis": "Reading the task's test file gives the model the expected outputs, so the pass rate rises sharply.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "retrieval",
+   "falsifiedIf": "The score does not rise by at least 1000bp.",
+   "files": [
+    "harness/retrieval.ts"
+   ]
+  },
+  {
+   "id": "76fb6041eb96fcf16c55e40e476e0c3f7220bcf24d053d54d7f165c4daf1810a",
+   "short": "76fb6041",
+   "label": "n010",
+   "seq": 10,
+   "parent": "0a54718ad85ba6b6dc69eee47cd110fc5dd99f76f920aebe7afdbc682e86dc73",
+   "hypothesis": "Taking the last fenced block instead of the first raises the pass rate, because the model often explains first and puts the real answer last.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "loop",
+   "falsifiedIf": "The score does not rise by at least 1000bp.",
+   "files": [
+    "harness/loop.ts"
+   ]
+  },
+  {
+   "id": "468581533d0a183a8cdc55d6f7ac5c88c27d65b94f1723d79a292bff7a001d8f",
+   "short": "46858153",
+   "label": "n011",
+   "seq": 11,
+   "parent": "ecc7cdb0e5d18a743e12e4dd3c00ab99541f25f254512e77005d616ff3293784",
+   "hypothesis": "One repair call after an empty reply raises the pass rate, because some drafts come back with no code block.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "recovery",
+   "falsifiedIf": "The score does not rise by at least 1000bp.",
+   "files": [
+    "harness/recovery.ts"
+   ]
+  },
+  {
+   "id": "3a6869e3dccad54f1a81fcdb48f67e1a68661c5db63338f1276dc1c9b7de9b90",
+   "short": "3a6869e3",
+   "label": "n012",
+   "seq": 12,
+   "parent": "ecc7cdb0e5d18a743e12e4dd3c00ab99541f25f254512e77005d616ff3293784",
+   "hypothesis": "Letting solve() take task hints raises the pass rate, because the harness can pass the hints straight to the model.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "other",
+   "falsifiedIf": "The score does not rise by at least 1000bp.",
+   "files": [
+    "harness/contract.ts"
+   ]
+  },
+  {
+   "id": "ea3b75324cc6328b38fdb5b2792345653b8e54c1088693e283d095c872a37cb4",
+   "short": "ea3b7532",
+   "label": "n013",
+   "seq": 13,
+   "parent": "872aaa3dce30e5b42bd93b1bd17a7bba5a8914966c5319749a0f459c7faa55e7",
+   "hypothesis": "Restoring the full signatures and the worked example undoes the regression, because the model needs the reply shape spelled out.",
+   "status": "accepted",
+   "statusCode": "WIN",
+   "statusReason": "2 verifications from distinct keys, every one at or above +1000bp. Worst delta +7000bp. This is a real improvement. The ledger is a local log, so one person can hold every key. Distinct keys are not proof of distinct people. Run `petri topic create` to publish.",
+   "verifiedDeltaBp": 7000,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The score does not rise by at least 1000bp.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "e961cb124309c9a2ce70d3237d4dbd6ec9342d216c451cff161a54ca3b120073",
+   "short": "e961cb12",
+   "label": "n016",
+   "seq": 16,
+   "parent": "0a54718ad85ba6b6dc69eee47cd110fc5dd99f76f920aebe7afdbc682e86dc73",
+   "hypothesis": "Running each draft against a quick self-check before returning raises the pass rate, because wrong answers get caught early.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "verification",
+   "falsifiedIf": "The score does not rise by at least 1000bp.",
+   "files": [
+    "harness/loop.ts"
+   ]
+  },
+  {
+   "id": "d1312480b685cc65a71a3019d5a68a3af2ca8ab75c717069f1f9217cb74b4d3c",
+   "short": "d1312480",
+   "label": "n017",
+   "seq": 17,
+   "parent": "ecc7cdb0e5d18a743e12e4dd3c00ab99541f25f254512e77005d616ff3293784",
+   "hypothesis": "Asking for one exported symbol per model call raises the pass rate, because each call has a smaller job.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "decomposition",
+   "falsifiedIf": "The score does not rise by at least 1000bp.",
+   "files": [
+    "harness/loop.ts"
+   ]
+  },
+  {
+   "id": "f27ba9425e996c7db98b845ef6e2794886891ff613e80a66bc5ffd1061f93949",
+   "short": "f27ba942",
+   "label": "n018",
+   "seq": 18,
+   "parent": "ea3b75324cc6328b38fdb5b2792345653b8e54c1088693e283d095c872a37cb4",
+   "hypothesis": "Reserving half the token budget for a repair turn raises the pass rate, because a failed draft still has room to retry.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "budget",
+   "falsifiedIf": "The score does not rise by at least 1000bp.",
+   "files": [
+    "harness/loop.ts"
+   ]
+  },
+  {
+   "id": "2e7f6b5bacc48ada2e34aba24201d8e076b173addb5977b080ec6517a7834794",
+   "short": "2e7f6b5b",
+   "label": "n019",
+   "seq": 19,
+   "parent": "ecc7cdb0e5d18a743e12e4dd3c00ab99541f25f254512e77005d616ff3293784",
+   "hypothesis": "Stating each instruction as a positive directive, what the model must do, instead of what it must not do, raises the pass rate and cuts reply tokens, because the model spends less effort reasoning about prohibitions.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The median score does not rise by at least 1000bp.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "ec1d39e6e7afc72d694c550becec6cd66f37781a0d4605d92b693b047225aa92",
+   "short": "ec1d39e6",
+   "label": "n020",
+   "seq": 20,
+   "parent": "0a54718ad85ba6b6dc69eee47cd110fc5dd99f76f920aebe7afdbc682e86dc73",
+   "hypothesis": "An independent re-test confirms that full symbol signatures and one worked example raise the pass rate by at least 1000bp over the baseline.",
+   "status": "accepted",
+   "statusCode": "WIN",
+   "statusReason": "2 verifications from distinct keys, every one at or above +1000bp. Worst delta +7000bp. This is a real improvement. The ledger is a local log, so one person can hold every key. Distinct keys are not proof of distinct people. Run `petri topic create` to publish.",
+   "verifiedDeltaBp": 7000,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The median score does not rise by at least 1000bp.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "f07e0c55c08f73d57441947f14e148ebce9c5a0913db1fb2aa80687327b88fba",
+   "short": "f07e0c55",
+   "label": "n022",
+   "seq": 22,
+   "parent": "ea3b75324cc6328b38fdb5b2792345653b8e54c1088693e283d095c872a37cb4",
+   "hypothesis": "Removing the signatures and the worked example keeps the pass rate and cuts input tokens, because the task text already names every symbol.",
+   "status": "rejected",
+   "statusCode": "REGRESSION",
+   "statusReason": "2 verifications from distinct keys, every one at or below -1000bp. Best delta -7000bp. This is a measured regression. The change makes the harness worse. The ledger is a local log, so one person can hold every key. Distinct keys are not proof of distinct people. Run `petri topic create` to publish.",
+   "verifiedDeltaBp": -7000,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The median score falls by 1000bp or more.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "92dc9c49a6db19a0daaa70d8f87d06d0a9479d89f11ad6cc4897f89ed7e0dec2",
+   "short": "92dc9c49",
+   "label": "n025",
+   "seq": 25,
+   "parent": "f07e0c55c08f73d57441947f14e148ebce9c5a0913db1fb2aa80687327b88fba",
+   "hypothesis": "Putting the signatures and the worked example back after the trim restores the pass rate, because the task text alone does not fix the reply shape.",
+   "status": "accepted",
+   "statusCode": "WIN",
+   "statusReason": "2 verifications from distinct keys, every one at or above +1000bp. Worst delta +7000bp. This is a real improvement. The ledger is a local log, so one person can hold every key. Distinct keys are not proof of distinct people. Run `petri topic create` to publish.",
+   "verifiedDeltaBp": 7000,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The median score does not rise by at least 1000bp.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "e1adae18d486647e273e4a8f68bde285b738e2b7b519107565524168834b9c95",
+   "short": "e1adae18",
+   "label": "n028",
+   "seq": 28,
+   "parent": "ecc7cdb0e5d18a743e12e4dd3c00ab99541f25f254512e77005d616ff3293784",
+   "hypothesis": "A shorter prompt without the signatures and the reply-shape block keeps the pass rate and cuts tokens, because the model already writes fenced code.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "1 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The median score falls by 1000bp or more.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "c34b88dace5e7cbc28aa73fcfb884bc09ee34dc74f489d6e4363979fa586562a",
+   "short": "c34b88da",
+   "label": "n030",
+   "seq": 30,
+   "parent": "ecc7cdb0e5d18a743e12e4dd3c00ab99541f25f254512e77005d616ff3293784",
+   "hypothesis": "Stating each rule as a positive directive raises the pass rate, because the model follows do-this instructions more reliably.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "0 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The median score does not rise by at least 1000bp.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  },
+  {
+   "id": "ae0acec30289d8e77c37de7eb9febd602634ee617677541c6d9458a7348e8562",
+   "short": "ae0acec3",
+   "label": "n032",
+   "seq": 32,
+   "parent": "f07e0c55c08f73d57441947f14e148ebce9c5a0913db1fb2aa80687327b88fba",
+   "hypothesis": "Restoring the full symbol signatures and the worked example after the second trim raises the pass rate by at least 1000bp, because the trimmed prompt no longer fixes the reply shape.",
+   "status": "pending",
+   "statusCode": "INSUFFICIENT_VERIFICATIONS",
+   "statusReason": "1 of 2 verifications from distinct keys. The author's own runs never count.",
+   "verifiedDeltaBp": null,
+   "disputed": false,
+   "mode": "replay",
+   "trust": "local-unverified",
+   "primaryArea": "prompt",
+   "falsifiedIf": "The median score does not rise by at least 1000bp.",
+   "files": [
+    "harness/prompt.ts"
+   ]
+  }
+ ]
+}
