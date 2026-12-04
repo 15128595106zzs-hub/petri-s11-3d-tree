@@ -11,7 +11,7 @@ From this folder run `python -m http.server 8000`, then open http://localhost:80
 1. Choose **Tap to enable sound**. Optionally turn on **Read aloud**.
 2. Type **f07e** in the search box. The unique match opens automatically.
 3. Inspect **n022 / f07e0c55**. The snapshot says both distinct keys verified a delta at or below −1000 bp. Even the best result was **−7000 bp (−70 percentage points)**, so the version was rejected for regression. The card also describes the falling cue.
-4. Press Esc to close details, R to reset the view, or M to mute. Shortcuts R and M operate outside the search field.
+4. Press Esc to close details, R to reset the view, or M to mute. R and M also work while the search box has focus (short IDs are hex, so they never clash).
 
 ## Files and APIs
 
