@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d25"><title>S11 · 3D version tree</title>
+<link rel="stylesheet" href="./src/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="./src/main.js"></script>
+</head>
+<body>
+<nav><b><span class="brandmark" aria-hidden="true">⑂</span> Petri</b><a id="back" href="#">← Back to prototype</a></nav>
+<main>
+<header><h1>S11 · 3D version tree</h1><p>Proposed scenario: a Taylor's University course group reviewing Petri versions</p></header>
+<section class="legendbar" aria-labelledby="legendTitle">
+<h2 id="legendTitle">Status legend</h2><div id="legend"></div>
+</section>
+<div class="workspace">
+<section class="viewer" aria-label="Version tree">
+<div class="bar"><strong>⑂ &nbsp; petri-main</strong><button id="reset">↺ &nbsp; Reset view</button></div>
+<div id="stage"><p id="message" role="status">Loading snapshot…</p><div id="plot"></div><div id="outline" hidden></div></div>
+<div class="source">Real Petri snapshot · replay · local, unverified</div>
+</section>
+<aside class="tools">
+<section><h2>Find a version</h2>
+<p class="task">Why was <code>f07e0c55</code> rejected?</p>
+<label for="search">Search by short ID</label>
+<input type="search" id="search" placeholder="e.g. f07e" autocomplete="off" spellcheck="false">
+<details id="index"><summary>Browse versions</summary><div id="results"></div></details></section>
+
+<section id="card" hidden aria-labelledby="cardTitle"><button id="close" aria-label="Close version details">×</button><div id="content"></div></section>
+<section><h2>Audio controls</h2><button class="primary" id="enable">Tap to enable sound</button><div class="switches"><button id="mute" disabled>Mute</button><span id="soundstate" role="status">Sound off</span></div><label><input type="checkbox" id="speech"> Read aloud</label><small id="speechNote"></small></section>
+<details class="help"><summary>How to use</summary><p>Drag to orbit. Scroll or pinch to zoom. Tap a node to inspect it. Type a short ID to focus a unique match. For multiple matches, Tab through Browse versions and press Enter. Esc closes details. R resets the view. Enable sound first, then use M to mute or unmute.</p></details>
+</aside>
+</div></main>
+<div class="sr" aria-live="polite" id="announce"></div></body></html>
