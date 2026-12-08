@@ -18,7 +18,8 @@ From this folder run `python -m http.server 8000`, then open http://localhost:80
 - `index.html` and `src/style.css` provide the page, CDN import map and responsive layout.
 - `data/petri-snapshot.json` is the supplied trimmed Petri replay snapshot of 18 versions, local and unverified.
 - `src/data.js` fetches the snapshot, defines the node type and formats deltas.
-- `src/main.js` connects selection, shortcuts, audio and dynamic viewer loading. Set PROTOTYPE_URL here when the prototype URL is available.
+- `src/main.js` connects selection, shortcuts, audio and dynamic viewer loading.
+- `prototype/index.html` is the group's browser prototype (Part C), hosted here with C's agreement. Two small additions: `#S04`-style links open a screen directly, and its S11 screen links back to this demo. In S11, "Back to prototype" and the "Open rejection details (S04)" link on f07e0c55 and 872aaa3d point to it (`PROTOTYPE_URL` in `src/data.js`).
 - `src/scene.js` displays parent–child relationships with WebGL via Three.js, OrbitControls and CSS2DRenderer.
 - `src/audio.js` uses Web Audio oscillators and gain envelopes for status cues, plus optional Web Speech synthesis.
 - `src/ui.js` builds the search results, six-status legend, detail card and 2D fallback.
