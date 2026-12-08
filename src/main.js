@@ -1,7 +1,6 @@
 // @ts-check
 /** @typedef {import('./data.js').Version} Version */
-const PROTOTYPE_URL = '#'; // TODO: replace with the prototype URL.
-import {loadNodes} from './data.js';
+import {loadNodes,PROTOTYPE_URL} from './data.js';
 import {setupAudio} from './audio.js';
 import {setupUI} from './ui.js';
 

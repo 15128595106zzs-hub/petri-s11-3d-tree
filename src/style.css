@@ -92,3 +92,5 @@ dd{font-size:14px;margin:3px 0;overflow-wrap:anywhere}
 
 /* Keep CSS2D label z-indexes inside the stage so the card always sits on top. */
 #stage{isolation:isolate}
+
+.handoff{display:block;margin-top:12px;font-weight:650;color:var(--ink)}

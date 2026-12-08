@@ -1,6 +1,6 @@
 // @ts-check
 /** @typedef {import('./data.js').Version} Version */
-import {statuses,delta,words} from './data.js';
+import {statuses,delta,words,PROTOTYPE_URL,rejectionScreens} from './data.js';
 
 /** @param {string} tag @param {string} [text] */
 function el(tag,text='') {
@@ -103,7 +103,15 @@ export function setupUI(nodes,select) {
       for (const [key,value] of [['Verified delta',delta(n.verifiedDeltaBp)],['Reason',n.statusReason],['Hypothesis',n.hypothesis],['Area',n.primaryArea],['Files',n.files.join(', ')]]) {
         dl.append(el('dt',key),el('dd',value));
       }
-      document.querySelector('#content').replaceChildren(el('small','Version · '+n.label),title,badge,dl,el('small','Sound: '+statuses[n.status][2]+' = '+n.status));
+      const parts = [el('small','Version · '+n.label),title,badge,dl,el('small','Sound: '+statuses[n.status][2]+' = '+n.status)];
+      const screen = rejectionScreens[n.short];
+      if (screen) {
+        const link = /** @type {HTMLAnchorElement} */ (el('a','Open rejection details (S04) →'));
+        link.href = PROTOTYPE_URL + screen;
+        link.className = 'handoff';
+        parts.push(link);
+      }
+      document.querySelector('#content').replaceChildren(...parts);
       card.removeAttribute('hidden');
       card.scrollTop = 0;
       const selectedRow = outline.querySelector('[aria-pressed=true]');

@@ -3,6 +3,10 @@
 
 /** Display colours, shape names and sound descriptions shared by both views.
  * Shapes follow the group's six-status legend (C's storyboard). */
+/** Group prototype (Part C), served from the same site. */
+export const PROTOTYPE_URL = './prototype/';
+/** Prototype screens that explain a rejected version: S04 and its earlier-attempt mode. */
+export const rejectionScreens = {f07e0c55:'#S04', '872aaa3d':'#S04/earlier'};
 export const statuses = {
   accepted: ['#58dc98','circle','rising tone'],
   rejected: ['#ff827f','square','falling tone'],
