@@ -42,8 +42,9 @@ export function createScene(host, nodes, select) {
   controls.maxDistance = 220;
   const geometry = {
     accepted:new THREE.SphereGeometry(.42,24,16), rejected:new THREE.BoxGeometry(.75,.75,.75),
-    pending:new THREE.OctahedronGeometry(.56), contested:new THREE.TetrahedronGeometry(.56),
-    withdrawn:new THREE.TorusGeometry(.32,.09,10,28), superseded:new THREE.SphereGeometry(.5,24,12)
+    // circle, square, triangle, diamond, hexagon, ring: the group's status legend in 3D
+    pending:new THREE.ConeGeometry(.5,.85,3), contested:new THREE.OctahedronGeometry(.56),
+    withdrawn:new THREE.CylinderGeometry(.45,.45,.28,6), superseded:new THREE.TorusGeometry(.36,.1,12,32)
   };
   scene.add(new THREE.HemisphereLight(0xffffff,0x7897ab,2.1));
   const light = new THREE.DirectionalLight(0xffffff,2.5);
@@ -53,7 +54,7 @@ export function createScene(host, nodes, select) {
   const meshes = nodes.map(node => {
     const mesh = new THREE.Mesh(geometry[node.status],new THREE.MeshStandardMaterial({color:statuses[node.status][0],roughness:.5}));
     mesh.position.copy(positions.get(node.id));
-    if (node.status === 'superseded') mesh.scale.y = .4;
+    if (node.status === 'withdrawn') mesh.rotation.x = Math.PI/2;
     if (node.status === 'rejected') mesh.rotation.set(.22,.45,.08);
     scene.add(mesh);
     const tag = document.createElement('span');

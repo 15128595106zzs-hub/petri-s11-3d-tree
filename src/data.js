@@ -1,14 +1,15 @@
 // @ts-check
 /** @typedef {{id:string, short:string, parent:string, label:string, status:string, statusCode:string, statusReason:string, verifiedDeltaBp:number|null, hypothesis:string, primaryArea:string, files:string[]}} Version */
 
-/** Display colours, shape names and sound descriptions shared by both views. */
+/** Display colours, shape names and sound descriptions shared by both views.
+ * Shapes follow the group's six-status legend (C's storyboard). */
 export const statuses = {
-  accepted: ['#58dc98','sphere','rising tone'],
-  rejected: ['#ff827f','cube','falling tone'],
-  pending: ['#ffcb68','octahedron','single tone'],
-  contested: ['#c299ff','tetrahedron','three alternating notes'],
-  withdrawn: ['#afb9c0','ring','two low pulses'],
-  superseded: ['#91b9e1','disc','three descending notes']
+  accepted: ['#58dc98','circle','rising tone'],
+  rejected: ['#ff827f','square','falling tone'],
+  pending: ['#ffcb68','triangle','single tone'],
+  contested: ['#c299ff','diamond','three alternating notes'],
+  withdrawn: ['#afb9c0','hexagon','two low pulses'],
+  superseded: ['#91b9e1','ring','three descending notes']
 };
 /** @returns {Promise<Version[]>} */
 export async function loadNodes() {
