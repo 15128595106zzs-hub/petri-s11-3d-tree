@@ -27,7 +27,7 @@ export async function loadNodes() {
 export const words = value => value.toLowerCase().replaceAll('_',' ');
 /** @param {number|null} value */
 export function delta(value) {
-  if (value === null) return 'not scored';
+  if (value === null) return 'No verified delta yet';
   const sign = value < 0 ? '−' : value > 0 ? '+' : '';
   return sign + Math.abs(value) + ' bp (' + sign + Math.abs(value)/100 + ' percentage points)';
 }

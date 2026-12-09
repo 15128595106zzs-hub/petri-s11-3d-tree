@@ -60,7 +60,7 @@ export function setupAudio() {
       if (speech.checked && synth) {
         synth.cancel();
         const bp = node.verifiedDeltaBp;
-        const score = bp === null ? 'not scored' : (bp < 0 ? 'minus ' : bp > 0 ? 'plus ' : '') + Math.abs(bp) + ' basis points';
+        const score = bp === null ? 'no verified delta yet' : (bp < 0 ? 'minus ' : bp > 0 ? 'plus ' : '') + Math.abs(bp) + ' basis points';
         synth.speak(new SpeechSynthesisUtterance(['Version ' + node.short,node.status,words(node.statusCode),score].join(', ')));
       }
     }
